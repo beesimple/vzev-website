@@ -109,9 +109,27 @@ textarea{resize:vertical;min-height:100px}
 .footer a{color:#5DCAA5}
 .footer a:hover{color:#9FE1CB}
 
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;align-items:start}
+.flow-col{display:flex;flex-direction:column;align-items:stretch}
+.flow-card{border-radius:12px;padding:18px 20px;text-align:center;border:2px solid}
+.flow-card h3{font-size:17px;font-weight:600;margin-bottom:4px;color:#1a1a1a}
+.flow-card p{font-size:14px;color:#555;line-height:1.5}
+.flow-grid{background:#EEF5FD;border-color:#A9CBF2}
+.flow-pv{background:#FFF6EC;border-color:#F6C48A}
+.flow-arrow{text-align:center;color:#6b7d8f;font-size:22px;line-height:1;padding:8px 0}
+.flow-arrow small{display:block;font-size:12px;color:#0F6E56;font-weight:500;margin-top:4px;line-height:1.4}
+.flow-merge{grid-column:1 / -1;text-align:center;color:#6b7d8f;font-size:22px;line-height:1;margin:-8px 0 -12px}
+.flow-portal{grid-column:1 / -1;background:#085041;color:#E1F5EE;border-radius:14px;padding:24px;text-align:center}
+.flow-portal h3{font-size:21px;font-weight:600;color:#fff;margin-bottom:6px}
+.flow-portal p{font-size:15px;color:#9FE1CB;max-width:560px;margin:0 auto;line-height:1.6}
+.flow-out{grid-column:1 / -1;display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:-4px}
+.flow-out span{background:#E1F5EE;color:#085041;font-weight:500;font-size:14px;padding:8px 20px;border-radius:20px}
+.flow-note{grid-column:1 / -1;text-align:center;font-size:13px;color:#666;margin-top:4px}
+
 @media(max-width:600px){
   .hero h1{font-size:30px}
   .form-row-2{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -170,6 +188,36 @@ textarea{resize:vertical;min-height:100px}
       <h3>Mobil &amp; Responsive</h3>
       <p>Das Portal funktioniert auf Smartphone, Tablet und Desktop — ohne App-Installation.</p>
     </div>
+  </div>
+</div>
+
+<hr>
+
+<div class="section" id="datenfluss">
+  <div class="section-label">Datenfluss</div>
+  <h2>Die Daten kommen von selbst</h2>
+  <p class="lead">Messwerte der Stromzähler und die Produktion der PV-Anlage werden täglich automatisch abgeholt. Niemand muss mehr Dateien hochladen.</p>
+
+  <div class="flow" role="img" aria-label="Datenfluss: Die Stromzähler liefern alle 15 Minuten Messwerte an den Datahub des Netzbetreibers, die PV-Anlage ihre Tagesproduktion an das Portal des Wechselrichter-Herstellers. Beide werden täglich verschlüsselt ins vZEV Portal übernommen. Das Portal verteilt den Solarstrom auf die Teilnehmer und liefert Dashboard, Auswertungen und Rechnungen.">
+    <div class="flow-col">
+      <div class="flow-card flow-grid"><h3>⚡ Stromzähler</h3><p>Messwerte aller Teilnehmer, alle 15&nbsp;Minuten</p></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-card flow-grid"><h3>Datahub des Netzbetreibers</h3><p>offizielle Messdaten-Plattform</p></div>
+      <div class="flow-arrow">↓<small>🔒 verschlüsselt · täglich automatisch</small></div>
+    </div>
+    <div class="flow-col">
+      <div class="flow-card flow-pv"><h3>☀️ PV-Anlage</h3><p>Tagesproduktion des Wechselrichters</p></div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-card flow-pv"><h3>Portal des Herstellers</h3><p>per Schnittstelle oder täglichem Report</p></div>
+      <div class="flow-arrow">↓<small>🔒 verschlüsselt · täglich automatisch</small></div>
+    </div>
+    <div class="flow-portal">
+      <h3>vZEV Portal</h3>
+      <p>Verteilt den Solarstrom pro Viertelstunde auf die Teilnehmer und berechnet Verbrauch, Kosten und Gutschriften.</p>
+    </div>
+    <div class="flow-merge">↓</div>
+    <div class="flow-out"><span>📊 Dashboard</span><span>📈 Auswertungen</span><span>📄 Rechnungen</span></div>
+    <p class="flow-note">Zugangsdaten bleiben auf dem Server · verrechnete Quartale werden nicht mehr verändert · bei Problemen kommt automatisch eine Meldung</p>
   </div>
 </div>
 
