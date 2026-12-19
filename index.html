@@ -141,6 +141,11 @@ textarea{resize:vertical;min-height:100px}
 .lightbox{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;margin:auto}
 .lightbox::backdrop{background:rgba(5,30,25,.85)}
 .lightbox img{display:block;max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;cursor:zoom-out}
+.lightbox-nav{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);color:#085041;border:0;border-radius:50%;width:48px;height:48px;font-size:26px;line-height:48px;cursor:pointer}
+.lightbox-nav:hover{background:#fff}
+.lightbox-prev{left:16px}
+.lightbox-next{right:16px}
+.lightbox-count{position:fixed;bottom:14px;left:0;right:0;text-align:center;color:#E1F5EE;font-size:13px}
 .lightbox-close{position:fixed;top:16px;right:20px;background:#fff;color:#085041;border:0;border-radius:50%;width:40px;height:40px;font-size:22px;line-height:40px;cursor:pointer}
 .shot a.zoom{cursor:zoom-in}
 
@@ -375,25 +380,56 @@ textarea{resize:vertical;min-height:100px}
 
 <dialog class="lightbox" id="lightbox" aria-label="Screenshot vergrössert">
   <button type="button" class="lightbox-close" aria-label="Schliessen">×</button>
+  <button type="button" class="lightbox-nav lightbox-prev" aria-label="Vorheriges Bild">‹</button>
   <img src="" alt="">
+  <button type="button" class="lightbox-nav lightbox-next" aria-label="Nächstes Bild">›</button>
+  <div class="lightbox-count" aria-live="polite"></div>
 </dialog>
 
 <script>
-// Screenshots: Grossansicht im Dialog statt neuem Tab (ohne JS bleibt der Link aufs Bild)
+// Screenshots: Grossansicht im Dialog mit Vor/Zurück (ohne JS bleibt der Link aufs Bild)
 (function () {
   var box = document.getElementById("lightbox");
   if (!box || !box.showModal) return;
   var img = box.querySelector("img");
-  document.querySelectorAll("a.zoom").forEach(function (a) {
+  var count = box.querySelector(".lightbox-count");
+  var links = Array.prototype.slice.call(document.querySelectorAll("a.zoom"));
+  var current = 0;
+  function show(i) {
+    current = (i + links.length) % links.length;
+    var a = links[current], thumb = a.querySelector("img");
+    img.src = a.getAttribute("href");
+    img.alt = thumb ? thumb.alt : "";
+    count.textContent = (current + 1) + " / " + links.length;
+  }
+  links.forEach(function (a, i) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
-      var thumb = a.querySelector("img");
-      img.src = a.getAttribute("href");
-      img.alt = thumb ? thumb.alt : "";
+      show(i);
       box.showModal();
     });
   });
-  box.addEventListener("click", function () { box.close(); });
+  box.querySelector(".lightbox-prev").addEventListener("click", function (e) { e.stopPropagation(); show(current - 1); });
+  box.querySelector(".lightbox-next").addEventListener("click", function (e) { e.stopPropagation(); show(current + 1); });
+  box.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+  // Wischen auf dem Handy
+  var startX = null;
+  box.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener("touchend", function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) { show(current + (dx < 0 ? 1 : -1)); swiped = true; }
+    startX = null;
+  });
+  // Nach einem Wischen folgt ein Klick-Ereignis, das den Dialog nicht schliessen soll
+  var swiped = false;
+  box.addEventListener("click", function () {
+    if (swiped) { swiped = false; return; }
+    box.close();
+  });
 })();
 </script>
 
