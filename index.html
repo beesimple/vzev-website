@@ -138,6 +138,12 @@ textarea{resize:vertical;min-height:100px}
 .price-card li::before{content:"✓ ";color:#0F6E56}
 .price-note{font-size:13px;color:#888}
 
+.lightbox{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;margin:auto}
+.lightbox::backdrop{background:rgba(5,30,25,.85)}
+.lightbox img{display:block;max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;cursor:zoom-out}
+.lightbox-close{position:fixed;top:16px;right:20px;background:#fff;color:#085041;border:0;border-radius:50%;width:40px;height:40px;font-size:22px;line-height:40px;cursor:pointer}
+.shot a.zoom{cursor:zoom-in}
+
 .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
 @media(max-width:700px){.shots{grid-template-columns:1fr}}
 .shot{margin:0}
@@ -177,7 +183,7 @@ textarea{resize:vertical;min-height:100px}
   <div class="kpi-row">
     <div class="kpi"><div class="kpi-val">100%</div><div class="kpi-lbl">Transparenz für Teilnehmer</div></div>
     <div class="kpi"><div class="kpi-val">15 min</div><div class="kpi-lbl">Verteilung pro Viertelstunde</div></div>
-    <div class="kpi"><div class="kpi-val">OWASP</div><div class="kpi-lbl">nach Empfehlungen entwickelt</div></div>
+    <div class="kpi"><div class="kpi-val">Schweiz</div><div class="kpi-lbl">Hosting &amp; Daten</div></div>
     <div class="kpi"><div class="kpi-val">2FA</div><div class="kpi-lbl">Zwei-Faktor-Login</div></div>
   </div>
 
@@ -204,8 +210,8 @@ textarea{resize:vertical;min-height:100px}
     </div>
     <div class="feature-card">
       <div class="feature-icon">🔒</div>
-      <h3>Sicherheit nach OWASP</h3>
-      <p>Nach den OWASP-Empfehlungen entwickelt: CSRF-Schutz, Brute-Force-Sperre, 2FA, Audit-Log, Session-Timeout. Hosting in der Schweiz.</p>
+      <h3>Sicherheit</h3>
+      <p>Login mit Zwei-Faktor-Authentifizierung, Sperre nach Fehlversuchen, Protokoll aller Änderungen. Entwickelt nach den Empfehlungen von OWASP, gehostet in der Schweiz.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon">📱</div>
@@ -253,19 +259,19 @@ textarea{resize:vertical;min-height:100px}
   <p class="lead">Ausschnitte aus einem laufenden vZEV — Teilnehmende sehen ihre eigenen Zahlen, der Administrator zusätzlich die Abrechnung.</p>
   <div class="shots">
     <figure class="shot">
-      <a href="img/verbrauch.webp" target="_blank" rel="noopener"><img src="img/verbrauch.webp" alt="Mein Verbrauch: Solaranteil, Netzbezug, Kosten und Ersparnis eines Teilnehmers mit Monatsgrafiken" width="1600" height="1024" loading="lazy"></a>
+      <a href="img/verbrauch.webp" class="zoom"><img src="img/verbrauch.webp" alt="Mein Verbrauch: Solaranteil, Netzbezug, Kosten und Ersparnis eines Teilnehmers mit Monatsgrafiken" width="1600" height="1024" loading="lazy"></a>
       <figcaption><strong>Mein Verbrauch</strong> — Solaranteil, Kosten und Ersparnis jedes Teilnehmers, Monat für Monat.</figcaption>
     </figure>
     <figure class="shot">
-      <a href="img/rechnung.webp" target="_blank" rel="noopener"><img src="img/rechnung.webp" alt="Quartalsrechnung mit Netzkosten, Gutschriften für Solarstrom und Datenblatt pro Monat" width="1600" height="992" loading="lazy"></a>
+      <a href="img/rechnung.webp" class="zoom"><img src="img/rechnung.webp" alt="Quartalsrechnung mit Netzkosten, Gutschriften für Solarstrom und Datenblatt pro Monat" width="1600" height="992" loading="lazy"></a>
       <figcaption><strong>Rechnung</strong> — nachvollziehbare Quartalsrechnung mit Datenblatt, als PDF oder per E-Mail.</figcaption>
     </figure>
     <figure class="shot">
-      <a href="img/quartalsabschluss.webp" target="_blank" rel="noopener"><img src="img/quartalsabschluss.webp" alt="Quartalsabschluss mit Abgleich gegen die Rechnung des Netzbetreibers" width="1600" height="1004" loading="lazy"></a>
+      <a href="img/quartalsabschluss.webp" class="zoom"><img src="img/quartalsabschluss.webp" alt="Quartalsabschluss mit Abgleich gegen die Rechnung des Netzbetreibers" width="1600" height="1004" loading="lazy"></a>
       <figcaption><strong>Quartalsabschluss</strong> — Abgleich mit der Rechnung des Netzbetreibers, bevor die Rechnungen rausgehen.</figcaption>
     </figure>
     <figure class="shot">
-      <a href="img/messdaten.webp" target="_blank" rel="noopener"><img src="img/messdaten.webp" alt="Messdaten: Tagesverlauf von Netzbezug und PV-Produktion sowie Soll/Ist-Vergleich" width="1600" height="1002" loading="lazy"></a>
+      <a href="img/messdaten.webp" class="zoom"><img src="img/messdaten.webp" alt="Messdaten: Tagesverlauf von Netzbezug und PV-Produktion sowie Soll/Ist-Vergleich" width="1600" height="1002" loading="lazy"></a>
       <figcaption><strong>Messdaten</strong> — Tagesverlauf und Soll/Ist-Vergleich der PV-Anlage.</figcaption>
     </figure>
   </div>
@@ -366,6 +372,30 @@ textarea{resize:vertical;min-height:100px}
   Entwickelt von <a href="https://beesimple.ch" target="_blank" rel="noopener">beesimple GmbH</a> · Beethovenstrasse 19 · 3073 Gümligen<br>
   <a href="mailto:contact@vzev.be">contact@vzev.be</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>
 </div>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot vergrössert">
+  <button type="button" class="lightbox-close" aria-label="Schliessen">×</button>
+  <img src="" alt="">
+</dialog>
+
+<script>
+// Screenshots: Grossansicht im Dialog statt neuem Tab (ohne JS bleibt der Link aufs Bild)
+(function () {
+  var box = document.getElementById("lightbox");
+  if (!box || !box.showModal) return;
+  var img = box.querySelector("img");
+  document.querySelectorAll("a.zoom").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var thumb = a.querySelector("img");
+      img.src = a.getAttribute("href");
+      img.alt = thumb ? thumb.alt : "";
+      box.showModal();
+    });
+  });
+  box.addEventListener("click", function () { box.close(); });
+})();
+</script>
 
 <script>
 // Kontaktformular: Doppelklick verhindern (FormSubmit braucht einige Sekunden) und Bestätigung nach Rückkehr anzeigen
