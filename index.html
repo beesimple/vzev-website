@@ -160,12 +160,20 @@ textarea{resize:vertical;min-height:100px}
 .topnav-links a.topnav-cta{background:#0F6E56;color:#fff;margin-left:6px}
 .topnav-links a.topnav-cta:hover,.topnav-links a.topnav-cta:focus-visible{background:#085041;color:#fff}
 [id]{scroll-margin-top:72px}
+.topnav-toggle{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;border-radius:8px;cursor:pointer;color:#0F6E56;align-items:center;justify-content:center}
+.topnav-toggle:hover,.topnav-toggle:focus-visible{background:#F0FAF6}
+.topnav-toggle svg{width:26px;height:26px}
+.topnav-toggle .i-close{display:none}
+.topnav.open .topnav-toggle .i-open{display:none}
+.topnav.open .topnav-toggle .i-close{display:block}
 @media(max-width:900px){
-  .topnav-inner{flex-direction:column;align-items:stretch;height:auto;gap:0;padding:8px 0 6px}
-  .topnav-brand{padding:0 16px 4px}
-  .topnav-links{margin-left:0;padding:0 10px}
-  .topnav-links a{padding:6px 10px;font-size:14px}
-  [id]{scroll-margin-top:96px}
+  .topnav-inner{height:56px;padding:0 8px 0 16px}
+  .topnav-toggle{display:flex}
+  .topnav-links{display:none;position:absolute;top:56px;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:8px 12px 16px;background:#fff;border-bottom:1px solid #e5e5e5;box-shadow:0 8px 16px rgba(0,0,0,0.08);overflow:visible}
+  .topnav.open .topnav-links{display:flex}
+  .topnav-links a{padding:12px 14px;font-size:17px}
+  .topnav-links a.topnav-cta{margin:8px 0 0;text-align:center}
+  [id]{scroll-margin-top:68px}
 }
 
 @media(max-width:700px){.shots{grid-template-columns:1fr}}
@@ -202,7 +210,11 @@ textarea{resize:vertical;min-height:100px}
 <nav class="topnav" aria-label="Hauptnavigation">
   <div class="topnav-inner">
     <a href="#top" class="topnav-brand">vZEV Portal</a>
-    <ul class="topnav-links">
+    <button type="button" class="topnav-toggle" aria-expanded="false" aria-controls="topnav-links" aria-label="Menü öffnen">
+      <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <ul class="topnav-links" id="topnav-links">
       <li><a href="#funktionen">Funktionen</a></li>
       <li><a href="#datenfluss">Datenfluss</a></li>
       <li><a href="#einblick">Einblick</a></li>
@@ -523,6 +535,21 @@ textarea{resize:vertical;min-height:100px}
     toKontakt();
     window.addEventListener("load", toKontakt);
   }
+})();
+</script>
+<script>
+(function(){
+  var nav=document.querySelector('.topnav');
+  var btn=nav.querySelector('.topnav-toggle');
+  function setOpen(open){
+    nav.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'Menü schliessen':'Menü öffnen');
+  }
+  btn.addEventListener('click',function(){setOpen(!nav.classList.contains('open'))});
+  nav.querySelectorAll('.topnav-links a').forEach(function(a){a.addEventListener('click',function(){setOpen(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);btn.focus()}});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target))setOpen(false)});
 })();
 </script>
 </body>
