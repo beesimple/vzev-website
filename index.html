@@ -150,6 +150,24 @@ textarea{resize:vertical;min-height:100px}
 .shot a.zoom{cursor:zoom-in}
 
 .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.topnav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #e5e5e5}
+.topnav-inner{max-width:1100px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:24px}
+.topnav-brand{font-weight:600;color:#0F6E56;font-size:17px;white-space:nowrap}
+.topnav-links{display:flex;gap:4px;list-style:none;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.topnav-links::-webkit-scrollbar{display:none}
+.topnav-links a{display:block;padding:8px 12px;border-radius:6px;font-size:15px;color:#444;white-space:nowrap}
+.topnav-links a:hover,.topnav-links a:focus-visible{background:#F0FAF6;color:#0F6E56}
+.topnav-links a.topnav-cta{background:#0F6E56;color:#fff;margin-left:6px}
+.topnav-links a.topnav-cta:hover,.topnav-links a.topnav-cta:focus-visible{background:#085041;color:#fff}
+[id]{scroll-margin-top:72px}
+@media(max-width:900px){
+  .topnav-inner{flex-direction:column;align-items:stretch;height:auto;gap:0;padding:8px 0 6px}
+  .topnav-brand{padding:0 16px 4px}
+  .topnav-links{margin-left:0;padding:0 10px}
+  .topnav-links a{padding:6px 10px;font-size:14px}
+  [id]{scroll-margin-top:96px}
+}
+
 @media(max-width:700px){.shots{grid-template-columns:1fr}}
 .shot{margin:0}
 .shot a{display:block;border:1px solid #e3ece8;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(8,80,65,.08)}
@@ -181,7 +199,22 @@ textarea{resize:vertical;min-height:100px}
 </head>
 <body>
 
-<div class="hero">
+<nav class="topnav" aria-label="Hauptnavigation">
+  <div class="topnav-inner">
+    <a href="#top" class="topnav-brand">vZEV Portal</a>
+    <ul class="topnav-links">
+      <li><a href="#funktionen">Funktionen</a></li>
+      <li><a href="#datenfluss">Datenfluss</a></li>
+      <li><a href="#einblick">Einblick</a></li>
+      <li><a href="#ablauf">Ablauf</a></li>
+      <li><a href="#referenz">Referenz</a></li>
+      <li><a href="#preise">Preise</a></li>
+      <li><a href="#kontakt" class="topnav-cta">Kontakt</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="hero" id="top">
   <div class="hero-bg"></div>
   <div class="hero-inner">
     <div class="hero-badge">Zusammenschluss zum Eigenverbrauch</div>
@@ -191,7 +224,7 @@ textarea{resize:vertical;min-height:100px}
   </div>
 </div>
 
-<div class="section">
+<div class="section" id="funktionen">
   <div class="section-label">Warum vZEV Portal</div>
   <h2>Alles was ein ZEV braucht</h2>
   <p class="lead">Von der Messdaten-Erfassung bis zur fertigen Rechnung — in einem Portal für alle Teilnehmer.</p>
@@ -296,7 +329,7 @@ textarea{resize:vertical;min-height:100px}
 
 <hr>
 
-<div class="bg-tint">
+<div class="bg-tint" id="ablauf">
 <div class="steps-wrap">
 <div class="steps-inner">
   <div class="section-label">So funktioniert's</div>
