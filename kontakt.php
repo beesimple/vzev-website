@@ -1,0 +1,114 @@
+<?php
+// Contact form handler for vzev.be: validates the request and sends it by mail.
+// Replaces the former third-party form service so no form data leaves our server.
+
+declare(strict_types=1);
+
+const KONTAKT_TO = 'contact@vzev.be';
+const KONTAKT_FROM = 'contact@vzev.be';
+const KONTAKT_SIZES = ['1–3 Häuser', '4–10 Häuser', 'mehr als 10 Häuser'];
+const KONTAKT_MIN_SECONDS = 3;      // faster submissions are bots
+const KONTAKT_MAX_PER_HOUR = 5;     // per IP
+const KONTAKT_MAX_NAME = 100;
+const KONTAKT_MAX_MESSAGE = 5000;
+
+function kontaktRedirect(string $query): never
+{
+    header('Location: /?' . $query . '#kontakt', true, 303);
+    exit;
+}
+
+function kontaktField(string $name, int $maxLength): string
+{
+    $value = $_POST[$name] ?? '';
+    if (!is_string($value)) {
+        return '';
+    }
+    return mb_substr(trim($value), 0, $maxLength);
+}
+
+// Single-line fields must not contain line breaks (mail header safety, clean output).
+function kontaktSingleLine(string $value): string
+{
+    return preg_replace('/[\r\n\t]+/', ' ', $value) ?? '';
+}
+
+// Returns false if this IP already sent too many requests in the last hour.
+// Fails open when the temp directory is not writable, so a hosting quirk never blocks real requests.
+function kontaktRateLimitOk(): bool
+{
+    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    $file = sys_get_temp_dir() . '/vzev-kontakt-' . hash('sha256', 'vzev-kontakt|' . $ip) . '.json';
+    $now = time();
+    $hits = [];
+    if (is_readable($file)) {
+        $decoded = json_decode((string) file_get_contents($file), true);
+        if (is_array($decoded)) {
+            $hits = array_filter($decoded, fn($t) => is_int($t) && $t > $now - 3600);
+        }
+    }
+    if (count($hits) >= KONTAKT_MAX_PER_HOUR) {
+        return false;
+    }
+    $hits[] = $now;
+    @file_put_contents($file, json_encode(array_values($hits)), LOCK_EX);
+    return true;
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Location: /#kontakt', true, 303);
+    exit;
+}
+
+// Honeypot: invisible for people, bots fill it. Pretend success so bots learn nothing.
+if (kontaktField('website', 200) !== '') {
+    kontaktRedirect('danke=1');
+}
+
+// Time trap: the page sets the load time via JavaScript; without JavaScript the field stays empty.
+$loadedAt = (int) ($_POST['t'] ?? 0);
+if ($loadedAt > 0 && (int) floor(microtime(true) * 1000) - $loadedAt < KONTAKT_MIN_SECONDS * 1000) {
+    kontaktRedirect('danke=1');
+}
+
+$vorname = kontaktSingleLine(kontaktField('vorname', KONTAKT_MAX_NAME));
+$nachname = kontaktSingleLine(kontaktField('nachname', KONTAKT_MAX_NAME));
+$email = kontaktField('email', 254);
+$groesse = kontaktField('groesse', 50);
+$nachricht = kontaktField('nachricht', KONTAKT_MAX_MESSAGE);
+
+if ($vorname === '' || $nachname === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+    kontaktRedirect('fehler=eingabe');
+}
+if (!in_array($groesse, KONTAKT_SIZES, true)) {
+    $groesse = 'keine Angabe';
+}
+
+if (!kontaktRateLimitOk()) {
+    kontaktRedirect('fehler=limit');
+}
+
+$body = "Neue Anfrage über das Kontaktformular auf vzev.be\n\n"
+    . "Name:       {$vorname} {$nachname}\n"
+    . "E-Mail:     {$email}\n"
+    . "ZEV-Grösse: {$groesse}\n\n"
+    . "Nachricht:\n" . ($nachricht !== '' ? $nachricht : '(keine)') . "\n";
+
+$subject = mb_encode_mimeheader('Neue Anfrage von vzev.be: ' . $vorname . ' ' . $nachname, 'UTF-8');
+$headers = [
+    'From' => 'vZEV Portal Website <' . KONTAKT_FROM . '>',
+    'Reply-To' => $email,
+    'MIME-Version' => '1.0',
+    'Content-Type' => 'text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding' => '8bit',
+];
+
+if (getenv('KONTAKT_DRY_RUN') === '1') {
+    // Local testing only: log instead of sending.
+    error_log("KONTAKT_DRY_RUN\nSubject: {$subject}\n{$body}");
+    $sent = true;
+} else {
+    $sent = mail(KONTAKT_TO, $subject, $body, $headers, '-f' . KONTAKT_FROM);
+}
+
+kontaktRedirect($sent ? 'danke=1' : 'fehler=versand');
