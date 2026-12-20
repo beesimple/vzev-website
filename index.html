@@ -168,6 +168,9 @@ textarea{resize:vertical;min-height:100px}
 .ref-facts{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:10px;list-style:none}
 .ref-facts li{background:#fff;border:1px solid #d1e9e0;color:#085041;font-size:14px;font-weight:500;padding:6px 14px;border-radius:20px}
 .ref-text{grid-column:1 / -1;font-size:15px;color:#444;line-height:1.7}
+.ref-quote{grid-column:1 / -1;border-left:4px solid #5DCAA5;padding:4px 0 4px 18px;margin:4px 0 0}
+.ref-quote p{font-size:17px;color:#1a1a1a;line-height:1.6;font-style:italic}
+.ref-quote footer{font-size:14px;color:#0F6E56;margin-top:8px;font-weight:500}
 
 @media(max-width:600px){
   .hero h1{font-size:30px}
@@ -330,14 +333,17 @@ textarea{resize:vertical;min-height:100px}
     <div class="ref-icon" aria-hidden="true">☀️</div>
     <div>
       <h3>vZEV Galgenzelg, Schwarzenburg</h3>
-      <p class="ref-who">Reto Müller, Betreiber der PV-Anlage</p>
+      <p class="ref-who">Reto Müller, Administrator und Betreiber der PV-Anlage</p>
     </div>
     <ul class="ref-facts">
       <li>2 Haushalte</li>
       <li>PV-Anlage 10 kWp</li>
       <li>Messdaten und PV-Produktion vollautomatisch</li>
     </ul>
-    <p class="ref-text">Die Messwerte kommen täglich vom Datahub des Netzbetreibers, die PV-Produktion direkt vom Hersteller-Portal. Das Portal verteilt den Solarstrom pro Viertelstunde auf beide Haushalte – von Hand erfasst wird nichts mehr.</p>
+    <blockquote class="ref-quote">
+      <p>«Seit wir das vZEV Portal nutzen, kommen die Messdaten automatisch vom Datahub. Die Quartalsabrechnung ist in wenigen Minuten gemacht, und alle Teilnehmenden sehen jederzeit ihren eigenen Verbrauch und ihre Ersparnis.»</p>
+      <footer>— Reto Müller</footer>
+    </blockquote>
   </div>
 </div>
 
