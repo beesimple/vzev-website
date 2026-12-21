@@ -77,10 +77,12 @@ if ($loadedAt > 0 && (int) floor(microtime(true) * 1000) - $loadedAt < KONTAKT_M
 $vorname = kontaktSingleLine(kontaktField('vorname', KONTAKT_MAX_NAME));
 $nachname = kontaktSingleLine(kontaktField('nachname', KONTAKT_MAX_NAME));
 $email = kontaktField('email', 254);
+$telefon = kontaktSingleLine(kontaktField('telefon', 40));
 $groesse = kontaktField('groesse', 50);
 $nachricht = kontaktField('nachricht', KONTAKT_MAX_MESSAGE);
 
-if ($vorname === '' || $nachname === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+$telefonOk = $telefon === '' || preg_match('/^[0-9+()\/ .-]{6,30}$/', $telefon) === 1;
+if ($vorname === '' || $nachname === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false || !$telefonOk) {
     kontaktRedirect('fehler=eingabe');
 }
 if (!in_array($groesse, KONTAKT_SIZES, true)) {
@@ -94,6 +96,7 @@ if (!kontaktRateLimitOk()) {
 $body = "Neue Anfrage über das Kontaktformular auf vzev.be\n\n"
     . "Name:       {$vorname} {$nachname}\n"
     . "E-Mail:     {$email}\n"
+    . "Telefon:    " . ($telefon !== '' ? $telefon : '(keine Angabe)') . "\n"
     . "ZEV-Grösse: {$groesse}\n\n"
     . "Nachricht:\n" . ($nachricht !== '' ? $nachricht : '(keine)') . "\n";
 
@@ -138,6 +141,7 @@ if ($sent) {
         'vorname' => $vorname,
         'nachname' => $nachname,
         'email' => $email,
+        'telefon' => $telefon,
         'groesse' => $groesse,
         'nachricht' => $nachricht,
         'received_at' => date('c'),

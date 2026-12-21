@@ -458,7 +458,10 @@ textarea{resize:vertical;min-height:100px}
       <div class="form-row"><label for="f-vorname">Vorname</label><input id="f-vorname" type="text" name="vorname" placeholder="Max" autocomplete="given-name" maxlength="100" required></div>
       <div class="form-row"><label for="f-nachname">Nachname</label><input id="f-nachname" type="text" name="nachname" placeholder="Muster" autocomplete="family-name" maxlength="100" required></div>
     </div>
-    <div class="form-row"><label for="f-email">E-Mail</label><input id="f-email" type="email" name="email" placeholder="max@beispiel.ch" autocomplete="email" maxlength="254" required></div>
+    <div class="form-row-2">
+      <div class="form-row"><label for="f-email">E-Mail</label><input id="f-email" type="email" name="email" placeholder="max@beispiel.ch" autocomplete="email" maxlength="254" required></div>
+      <div class="form-row"><label for="f-telefon">Telefon (optional)</label><input id="f-telefon" type="tel" name="telefon" placeholder="079 123 45 67" autocomplete="tel" maxlength="30" pattern="[0-9+()/ .-]{6,30}" title="Nur Ziffern, Leerzeichen und + ( ) / - ."></div>
+    </div>
     <div class="form-row">
       <label for="f-groesse">ZEV-Grösse (Anzahl Häuser inkl. Produzent)</label>
       <select id="f-groesse" name="groesse">
