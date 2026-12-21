@@ -11,6 +11,9 @@ const KONTAKT_MIN_SECONDS = 3;      // faster submissions are bots
 const KONTAKT_MAX_PER_HOUR = 5;     // per IP
 const KONTAKT_MAX_NAME = 100;
 const KONTAKT_MAX_MESSAGE = 5000;
+// Enquiries are also handed to the admin portal (admin.vzev.be) as files outside the webroot.
+// Both sites run under the same system user; the portal picks the files up and deletes them.
+const KONTAKT_LEADS_INBOX = __DIR__ . '/../private/leads/inbox';
 
 function kontaktRedirect(string $query): never
 {
@@ -109,6 +112,36 @@ if (getenv('KONTAKT_DRY_RUN') === '1') {
     $sent = true;
 } else {
     $sent = mail(KONTAKT_TO, $subject, $body, $headers, '-f' . KONTAKT_FROM);
+}
+
+/**
+ * Hand the enquiry to the admin portal. Never fails the request: the mail is the primary channel.
+ * The file name has a timestamp and random part; the portal only accepts this pattern.
+ */
+function kontaktStoreLead(array $lead): void
+{
+    $dir = KONTAKT_LEADS_INBOX;
+    if (!is_dir($dir) && !@mkdir($dir, 0700, true)) {
+        error_log('kontakt.php: leads inbox not writable');
+        return;
+    }
+    $file = $dir . '/' . date('Ymd-His') . '_' . bin2hex(random_bytes(8)) . '.json';
+    $json = json_encode($lead, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    $old = umask(0077);
+    $ok = $json !== false && @file_put_contents($file, $json, LOCK_EX) !== false;
+    umask($old);
+    if (!$ok) error_log('kontakt.php: could not store lead');
+}
+
+if ($sent) {
+    kontaktStoreLead([
+        'vorname' => $vorname,
+        'nachname' => $nachname,
+        'email' => $email,
+        'groesse' => $groesse,
+        'nachricht' => $nachricht,
+        'received_at' => date('c'),
+    ]);
 }
 
 kontaktRedirect($sent ? 'danke=1' : 'fehler=versand');
