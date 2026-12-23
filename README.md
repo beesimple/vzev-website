@@ -10,6 +10,10 @@ are managed by Plesk and left untouched.
 
 ## Contact form
 
-Uses [FormSubmit](https://formsubmit.co) with `action="https://formsubmit.co/contact@vzev.be"`.
-Do not add the `_honey` honeypot field or switch to a FormSubmit alias:
-submissions stopped arriving with either (tested 03.11.2026).
+`kontakt.php` validates the request, sends it by mail to contact@vzev.be and hands it
+to the admin portal as a file outside the webroot. No third-party service is involved.
+
+## Security headers
+
+Set in `.htaccess`. The Content-Security-Policy only allows scripts from our own server,
+so inline `<script>` blocks and `onclick` attributes do not run: put JavaScript in `site.js`.
