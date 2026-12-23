@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>vZEV Portal – Software für Zusammenschlüsse zum Eigenverbrauch (ZEV)</title>
-<meta name="description" content="Das vZEV Portal verwaltet euren Zusammenschluss zum Eigenverbrauch: Messdaten, PV-Produktion, automatische Abrechnung und transparente Auswertung für alle Teilnehmer.">
+<meta name="description" content="Das vZEV Portal verwaltet euren Zusammenschluss zum Eigenverbrauch: Messdaten, PV-Produktion, geführte Quartalsabrechnung und transparente Auswertung für alle Teilnehmer. Für kleine vZEV im Netzgebiet der BKW.">
 <meta name="keywords" content="ZEV, Zusammenschluss Eigenverbrauch, vZEV, PV-Strom, Solaranlage, Abrechnung, Portal, Schweiz, Photovoltaik, Eigenverbrauch optimieren">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://vzev.be/">
@@ -13,7 +13,7 @@
 
 <!-- Open Graph -->
 <meta property="og:title" content="vZEV Portal – Software für Zusammenschlüsse zum Eigenverbrauch">
-<meta property="og:description" content="Messdaten, PV-Produktion, automatische Abrechnung und transparente Auswertung — alles in einem Portal für euren ZEV.">
+<meta property="og:description" content="Messdaten, PV-Produktion, geführte Quartalsabrechnung und transparente Auswertung — für kleine vZEV im Netzgebiet der BKW.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vzev.be/">
 <meta property="og:image" content="https://vzev.be/vzev_header.jpg">
@@ -42,8 +42,8 @@
   },
   "inLanguage": "de",
   "areaServed": {
-    "@type": "Country",
-    "name": "Switzerland"
+    "@type": "AdministrativeArea",
+    "name": "Netzgebiet der BKW"
   }
 }
 </script>
@@ -235,8 +235,8 @@ textarea{resize:vertical;min-height:100px}
   <div class="hero-inner">
     <div class="hero-badge">Zusammenschluss zum Eigenverbrauch</div>
     <h1>Euer PV-Strom.<br><em>Transparent verwaltet.</em></h1>
-    <p>Das vZEV Portal gibt jedem Teilnehmer Einblick in seinen Energieverbrauch — und dem Administrator alle Werkzeuge für eine professionelle Abrechnung.</p>
-    <a href="#kontakt" class="hero-cta">Demo anfragen</a>
+    <p>Das vZEV Portal gibt jedem Teilnehmer Einblick in seinen Energieverbrauch — und dem Administrator alle Werkzeuge für eine professionelle Abrechnung. Für kleine vZEV im Netzgebiet der BKW.</p>
+    <a href="#kontakt" class="hero-cta">Gespräch vereinbaren</a>
   </div>
 </div>
 
@@ -260,8 +260,8 @@ textarea{resize:vertical;min-height:100px}
     </div>
     <div class="feature-card">
       <div class="feature-icon">📄</div>
-      <h3>Automatische Abrechnung</h3>
-      <p>Quartalsfakturen als PDF, direkter Versand per E-Mail. Unterstützt BKW-Tarife und individuelle Konfiguration.</p>
+      <h3>Geführte Quartalsabrechnung</h3>
+      <p>In drei Schritten zur Rechnung: Werte abgleichen, prüfen, als PDF per E-Mail versenden. Ausgelegt auf die Tarifstruktur der BKW.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon">☀️</div>
@@ -271,12 +271,12 @@ textarea{resize:vertical;min-height:100px}
     <div class="feature-card">
       <div class="feature-icon">📥</div>
       <h3>Automatischer Datenimport</h3>
-      <p>Messdaten vom Datahub des Netzbetreibers (z.&nbsp;B. BKW) und PV-Produktion vom Hersteller-Portal kommen täglich von selbst. Der Excel-Import bleibt als Reserve.</p>
+      <p>Messdaten kommen im BKW-Gebiet täglich automatisch vom Datahub. Die PV-Produktion kommt bei SolarMAN und Fronius Solar.web ebenfalls täglich automatisch, sonst per Import.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon">🔒</div>
       <h3>Sicherheit</h3>
-      <p>Login mit Zwei-Faktor-Authentifizierung, Sperre nach Fehlversuchen, Protokoll aller Änderungen. Entwickelt nach den Empfehlungen von OWASP, gehostet in der Schweiz.</p>
+      <p>Login mit Zwei-Faktor-Authentifizierung, Sperre nach Fehlversuchen, Protokoll über Logins, Konten, Teilnehmer, Rechnungsversand und Abschlüsse. Entwickelt nach den Empfehlungen von OWASP, gehostet in der Schweiz.</p>
     </div>
     <div class="feature-card">
       <div class="feature-icon">📱</div>
@@ -291,9 +291,9 @@ textarea{resize:vertical;min-height:100px}
 <div class="section" id="datenfluss">
   <div class="section-label">Datenfluss</div>
   <h2>Die Daten kommen von selbst</h2>
-  <p class="lead">Messwerte der Stromzähler und die Produktion der PV-Anlage werden täglich automatisch abgeholt. Niemand muss mehr Dateien hochladen.</p>
+  <p class="lead">Die Messwerte der Stromzähler werden im BKW-Gebiet täglich automatisch abgeholt. Bei SolarMAN und Fronius Solar.web gilt das auch für die Produktion der PV-Anlage.</p>
 
-  <div class="flow" role="img" aria-label="Datenfluss: Die Stromzähler liefern alle 15 Minuten Messwerte an den Datahub des Netzbetreibers, die PV-Anlage ihre Tagesproduktion an das Portal des Wechselrichter-Herstellers. Beide werden täglich verschlüsselt ins vZEV Portal übernommen. Das Portal verteilt den Solarstrom auf die Teilnehmer und liefert Dashboard, Auswertungen und Rechnungen.">
+  <div class="flow" role="img" aria-label="Datenfluss: Die Stromzähler liefern alle 15 Minuten Messwerte an den Datahub des Netzbetreibers, die PV-Anlage ihre Tagesproduktion an das Portal des Wechselrichter-Herstellers. Beide werden verschlüsselt ins vZEV Portal übernommen, die Messwerte täglich automatisch, die PV-Produktion bei SolarMAN und Fronius Solar.web ebenfalls. Das Portal verteilt den Solarstrom auf die Teilnehmer und liefert Dashboard, Auswertungen und Rechnungen.">
     <div class="flow-col">
       <div class="flow-card flow-grid"><h3>⚡ Stromzähler</h3><p>Messwerte aller Teilnehmer, alle 15&nbsp;Minuten</p></div>
       <div class="flow-arrow">↓</div>
@@ -304,7 +304,7 @@ textarea{resize:vertical;min-height:100px}
       <div class="flow-card flow-pv"><h3>☀️ PV-Anlage</h3><p>Tagesproduktion des Wechselrichters</p></div>
       <div class="flow-arrow">↓</div>
       <div class="flow-card flow-pv"><h3>Portal des Herstellers</h3><p>per Schnittstelle oder täglichem Report</p></div>
-      <div class="flow-arrow">↓<small>🔒 verschlüsselt · täglich automatisch</small></div>
+      <div class="flow-arrow">↓<small>🔒 verschlüsselt · täglich bei SolarMAN und Fronius</small></div>
     </div>
     <div class="flow-portal">
       <h3>vZEV Portal</h3>
@@ -350,7 +350,7 @@ textarea{resize:vertical;min-height:100px}
 <div class="steps-inner">
   <div class="section-label">So funktioniert's</div>
   <h2 style="font-size:28px;font-weight:500;margin-bottom:12px">In drei Schritten live</h2>
-  <p style="font-size:16px;color:#555;margin-bottom:48px">Das Portal steht in wenigen Stunden. Die Anbindung an den Datahub dauert je nach Netzbetreiber einige Tage bis wenige Wochen — wir begleiten euch dabei.</p>
+  <p style="font-size:16px;color:#555;margin-bottom:48px">Das Portal steht in wenigen Stunden. Die Anbindung an den Datahub dauert einige Tage bis wenige Wochen — wir begleiten euch dabei.</p>
   <div class="steps">
     <div class="step">
       <div class="step-num">1</div>
@@ -360,12 +360,12 @@ textarea{resize:vertical;min-height:100px}
     <div class="step">
       <div class="step-num">2</div>
       <h3>Daten anbinden</h3>
-      <p>Zugang zum Datahub und zur PV-Anlage einrichten. Danach kommen die Daten täglich automatisch.</p>
+      <p>Zugang zum Datahub und zur PV-Anlage einrichten. Danach kommen die Messdaten täglich automatisch.</p>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <h3>Abrechnen</h3>
-      <p>Rechnungen auf Knopfdruck erstellen und direkt an Teilnehmer versenden.</p>
+      <p>Werte mit der BKW-Rechnung abgleichen, Rechnungen prüfen und an die Teilnehmer versenden.</p>
     </div>
   </div>
 </div>
@@ -388,7 +388,8 @@ textarea{resize:vertical;min-height:100px}
     <ul class="ref-facts">
       <li>2 Haushalte</li>
       <li>PV-Anlage 10 kWp</li>
-      <li>Messdaten und PV-Produktion vollautomatisch</li>
+      <li>Messdaten täglich automatisch</li>
+      <li>Pilotkunde</li>
     </ul>
     <blockquote class="ref-quote">
       <p>«Seit wir das vZEV Portal nutzen, kommen die Messdaten automatisch vom Datahub. Die Quartalsabrechnung ist in wenigen Minuten gemacht, und alle Teilnehmenden sehen jederzeit ihren eigenen Verbrauch und ihre Ersparnis.»</p>
@@ -405,6 +406,7 @@ textarea{resize:vertical;min-height:100px}
       <li>5 Haushalte</li>
       <li>PV-Anlage 10.3 kWp</li>
       <li>Eigenes Dashboard für alle</li>
+      <li>Eigener vZEV des Portal-Entwicklers</li>
     </ul>
     <blockquote class="ref-quote">
       <p>«Früher wusste ich nicht einmal, wie viel Strom wir verbrauchen. Heute sehe ich im Dashboard alles auf einen Blick: Verbrauch, Solaranteil und Kosten, Monat für Monat. Und dank der Anmeldung mit Authenticator-App sind meine Daten gut geschützt.»</p>
