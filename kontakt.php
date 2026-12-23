@@ -9,6 +9,7 @@ const KONTAKT_FROM = 'contact@vzev.be';
 const KONTAKT_SIZES = ['1–3 Häuser', '4–10 Häuser', 'mehr als 10 Häuser'];
 const KONTAKT_MIN_SECONDS = 3;      // faster submissions are bots
 const KONTAKT_MAX_PER_HOUR = 5;     // per IP
+const KONTAKT_CONFIRM_PER_HOUR = 1; // confirmation mails per recipient address
 const KONTAKT_MAX_NAME = 100;
 const KONTAKT_MAX_MESSAGE = 5000;
 // Enquiries are also handed to the admin portal (admin.vzev.be) as files outside the webroot.
@@ -36,12 +37,11 @@ function kontaktSingleLine(string $value): string
     return preg_replace('/[\r\n\t]+/', ' ', $value) ?? '';
 }
 
-// Returns false if this IP already sent too many requests in the last hour.
+// Returns false if this key (IP or mail address, stored as hash only) had too many hits in the last hour.
 // Fails open when the temp directory is not writable, so a hosting quirk never blocks real requests.
-function kontaktRateLimitOk(): bool
+function kontaktRateLimitOk(string $key, int $maxPerHour): bool
 {
-    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-    $file = sys_get_temp_dir() . '/vzev-kontakt-' . hash('sha256', 'vzev-kontakt|' . $ip) . '.json';
+    $file = sys_get_temp_dir() . '/vzev-kontakt-' . hash('sha256', 'vzev-kontakt|' . $key) . '.json';
     $now = time();
     $hits = [];
     if (is_readable($file)) {
@@ -50,7 +50,7 @@ function kontaktRateLimitOk(): bool
             $hits = array_filter($decoded, fn($t) => is_int($t) && $t > $now - 3600);
         }
     }
-    if (count($hits) >= KONTAKT_MAX_PER_HOUR) {
+    if (count($hits) >= $maxPerHour) {
         return false;
     }
     $hits[] = $now;
@@ -89,7 +89,7 @@ if (!in_array($groesse, KONTAKT_SIZES, true)) {
     $groesse = 'keine Angabe';
 }
 
-if (!kontaktRateLimitOk()) {
+if (!kontaktRateLimitOk($_SERVER['REMOTE_ADDR'] ?? 'unknown', KONTAKT_MAX_PER_HOUR)) {
     kontaktRedirect('fehler=limit');
 }
 
@@ -136,7 +136,47 @@ function kontaktStoreLead(array $lead): void
     if (!$ok) error_log('kontakt.php: could not store lead');
 }
 
+/**
+ * Confirm the enquiry to the sender. Never fails the request.
+ * The address is unverified, so the text contains nothing the sender typed (not even the name):
+ * otherwise the form could be used to send foreign text or links to third parties.
+ */
+function kontaktConfirm(string $email): void
+{
+    if (!kontaktRateLimitOk('mail|' . mb_strtolower($email), KONTAKT_CONFIRM_PER_HOUR)) {
+        return;
+    }
+    $subject = mb_encode_mimeheader('Deine Anfrage beim vZEV Portal', 'UTF-8');
+    $body = "Guten Tag\n\n"
+        . "Danke für deine Anfrage. Sie ist bei uns eingegangen.\n"
+        . "Wir melden uns innerhalb von 2 Arbeitstagen bei dir.\n\n"
+        . "Möchtest du etwas ergänzen? Antworte einfach auf diese E-Mail.\n\n"
+        . "Falls du uns nicht geschrieben hast, kannst du diese E-Mail ignorieren.\n\n"
+        . "Freundliche Grüsse\n"
+        . "vZEV Portal\n\n"
+        . "beesimple GmbH\n"
+        . "Beethovenstrasse 19, 3073 Gümligen\n"
+        . "https://vzev.be\n";
+    $headers = [
+        'From' => 'vZEV Portal <' . KONTAKT_FROM . '>',
+        'Reply-To' => KONTAKT_TO,
+        'Auto-Submitted' => 'auto-replied',
+        'X-Auto-Response-Suppress' => 'All',
+        'MIME-Version' => '1.0',
+        'Content-Type' => 'text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding' => '8bit',
+    ];
+    if (getenv('KONTAKT_DRY_RUN') === '1') {
+        error_log("KONTAKT_DRY_RUN confirmation to {$email}\nSubject: {$subject}\n{$body}");
+        return;
+    }
+    if (!mail($email, $subject, $body, $headers, '-f' . KONTAKT_FROM)) {
+        error_log('kontakt.php: could not send confirmation');
+    }
+}
+
 if ($sent) {
+    kontaktConfirm($email);
     kontaktStoreLead([
         'vorname' => $vorname,
         'nachname' => $nachname,
