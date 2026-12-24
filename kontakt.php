@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 const KONTAKT_TO = 'contact@vzev.be';
 const KONTAKT_FROM = 'contact@vzev.be';
-const KONTAKT_SIZES = ['1–3 Häuser', '4–10 Häuser', 'mehr als 10 Häuser'];
+const KONTAKT_SIZES = ['1–3 Messpunkte', '4–10 Messpunkte', 'mehr als 10 Messpunkte'];
 const KONTAKT_MIN_SECONDS = 3;      // faster submissions are bots
 const KONTAKT_MAX_PER_HOUR = 5;     // per IP
 const KONTAKT_CONFIRM_PER_HOUR = 1; // confirmation mails per recipient address
